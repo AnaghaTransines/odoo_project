@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- list view -->
+    <record id="view_hospital_department_list" model="ir.ui.view">
+        <field name="name">hospital.department.list</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <list string="Department">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="dept_type"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- form view -->
+
+    <record id="view_hospital_department_form" model="ir.ui.view">
+        <field name="name">hospital.department</field>
+        <field name="model">hospital.department</field>
+        <field name="arch" type="xml">
+            <form string="Department">
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name" />
+                        <field name="dept_type"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    
+    
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="estate_property_search" model="ir.ui.view">
+        <field name="name">estate.property.search</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Property Name"/>
+                <field name="description" string="Description"/>
+                <!-- <filter name="Selling price"  domain= "[('price','&lt;',20000)]"/> -->
+                <filter name="Address" domain="[('address','=','Wayanad')]"/>
+            </search>
+        </field>
+    </record>
+</odoo>

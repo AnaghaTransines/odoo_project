@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+        <!-- patient listview -->
+    <record id="view_hospital_patient" model="ir.ui.view">
+        <field name="name">hospital.patient.list</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <list string="Patients" default_order="patient_number desc">
+                <field name="patient_number"/>
+                <field name="patient_name"/>
+                <field name="gender"/>
+                <field name="dob"/>
+                <field name="age"/>
+                <field name="blood_group"/>
+                <field name="mobile_num"/>
+                <field name="email"/>
+                <field name="state" widget="badge" decoration-info="state=='draft'" decoration-warning="state=='progress'" 
+                decoration-success="state=='done'"/>
+            </list>
+        </field>
+    </record>
+    <!--  -->
+
+    <!-- patient formview -->
+
+    <record id="view_patient_form" model="ir.ui.view">
+        <field name="name">hospital.patient.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="patients">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable':1}"/>
+                </header>
+                    <sheet>
+
+
+                        <!-- smart button appointments-->
+                        <div name="button_box" position="inside"> 
+                            <button class="oe_stat_button"  type="object"  name="action_view_appointments" icon="fa-calendar">
+                                <field name="appointment_count" widget='statinfo' string="Appointments"/>
+                            </button>
+
+
+                                <!-- smart button admission -->
+                            <button class="oe_stat_button" type="object" name="action_view_admission" icon="fa-bed">
+                                <field name="admission_count" widget='statinfo' string="Admission"/>
+                            </button>
+                        </div>
+
+                        
+
+
+                        
+                            
+                     
+                
+                             <!--  -->
+
+                        <h1><field name="patient_number" readonly= "1"/></h1>
+                        <group>
+                            <group>
+                                <field name="patient_name" readonly="state in ('progress','done')"/>
+                                <field name="gender" readonly="state in ('progress','done')"/>
+                                <field name="dob"/>
+                            </group>
+                                <group>
+                                    <field name="age"/>
+                                    <field name="blood_group" readonly="state in ('progress','done')"/>
+                                    <field name="mobile_num" widget="phone" readonly="state in ('progress','done')"/>
+                                    <field name="email" widget="email"/>
+                                </group>
+                        </group>
+                    </sheet>
+                    <chatter/>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- search -->
+
+    <record id="hospital_patient_search" model="ir.ui.view">
+        <field name="name">hospital.patient.search</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="blood_group" string="Blood Group"/>
+                <field name="gender" string="gender"/>
+                <!-- <field name="age" string="Age"/> -->
+                <filter name="Age" domain="[('age', '&lt;', '30')]"/>
+                <group name="groupby">
+                    <filter name="group_by_patient_name" string="Patient Name" context="{'group_by':'patient_name'}"/>
+                </group>
+                <filter  string="State" domain="[('state','=','progress')]" name="progress" />
+            </search>
+        </field>
+    </record>
+
+    <!-- main menu -->
+
+    <menuitem id="hospital_root" name="Hospital Management"/>
+   
+
+        <record id="action_hospital_patient" model="ir.actions.act_window">
+            <field name="name">Patients</field>
+            
+            <field name="res_model">hospital.patient</field>
+            <field name="view_mode">list,form</field>
+        </record>
+            <menuitem id="menu_hospital"
+                name="Patients"
+                parent="hospital_root"
+                action="action_hospital_patient" sequence="1"/>
+
+            <!-- patient -->
+
+        <!-- <record id="action_hospital_patients" model="ir.actions.act_window">
+            <field name="name">Patient</field>
+            <field name="res_model">hospital.patient</field>
+            <field name="view_mode">form</field>
+        </record>
+
+        <menuitem id="hospital_patient"
+            name="Patient"
+            parent="menu_hospital"
+            action="action_hospital_patients"/> -->
+
+        
+
+            <!-- configuration -->
+        <menuitem id="hospital_configuration"
+            name="Configuration"
+            parent="hospital_root"
+            action="action_hospital_patient" sequence="4"/>
+
+        <!-- department menu -->
+        <record id="action_hospital_department" model="ir.actions.act_window">
+            <field name="name">Department</field>
+            <field name="res_model">hospital.department</field>
+            <field name="view_mode">list</field>
+        </record>
+
+
+
+        <menuitem id="hospital_department"
+            name="Department"
+            parent="hospital_configuration"
+            action="action_hospital_department"/>
+
+        <!-- room menu -->
+        <record id="action_hospital_room" model="ir.actions.act_window">
+            <field name="name">Rooms</field>
+            <field name="res_model">hospital.room</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+
+        <menuitem id="hospital_room"
+            name="Rooms"
+            parent="hospital_configuration"
+            action="action_hospital_room"/>
+
+        <!-- Appointments -->
+
+       
+        
+        <menuitem id="hospital_appointment"
+            name="Appointments"
+            parent="hospital_root"
+            action="action_hospital_appointments" sequence="2"/>
+
+
+        <record id="action_hospital_appointments" model="ir.actions.act_window">
+            <field name="name">Appointments</field>
+            <field name="res_model">hospital.appointments</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+
+        <menuitem id="hospital_appointments"
+            name="Appointments"
+            parent="hospital_appointment"
+            action="action_hospital_appointments" sequence="2"/>
+
+
+            <!-- admission -->
+
+        <record id="action_hospital_admission" model="ir.actions.act_window">
+            <field name="name">Admission</field>
+            <field name="res_model">hospital.admission</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem id="hospital_admission"            
+            name="IPD"
+            action="action_hospital_admission"
+            parent="hospital_root" sequence="3"/>
+
+   
+
+        
+
+        
+
+</odoo>

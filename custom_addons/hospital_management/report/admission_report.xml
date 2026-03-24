@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_admission">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="patient">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure"/>
+                        <h3>Admission Number:<span t-field="patient.admission_number"/></h3>
+                        <br/>
+                        <h5>Admission datetime</h5>
+                        <p><span t-field="patient.admission_datetime"/></p><br/>
+                        
+                        <!-- <div>
+                            <p><strong>Name:</strong><span t-field="patient.patient"/></p>
+                            <p><strong>Doctor:</strong><span t-field="patient.doctor"/></p>
+                            <p><strong>Expected discharge date:</strong><span t-field="patient.expetcted_discharge_date"/></p>
+                            <p><strong>Room:</strong><span t-field="patient.room"/></p>
+                            <p><strong>Diagnosis:</strong><span t-field="patient.primary_diagnosis"/></p>
+                            <p><strong>Discharge date:</strong><span t-field="patient.discharge_datetime"/></p><br/><br/>
+                        </div> -->
+
+                        <div class="row">
+                            <div class="col-4" style="width:40%;">
+                                <p><strong>Name:</strong><span t-field="patient.patient"/></p>
+                                <p><strong>Doctor:</strong><span t-field="patient.doctor"/></p>
+                                <p><strong>Diagnosis:</strong><span t-field="patient.primary_diagnosis"/></p>
+                                <p><strong>Room:</strong><span t-field="patient.room"/></p><br/>
+                            </div>
+
+                        
+                            <div class="col-2" style="width:50%;float-right;">
+                                <p><strong>Discharge date:</strong><span t-field="patient.discharge_datetime"/></p>
+                                <p><strong>Expected discharge date:</strong><span t-field="patient.expetcted_discharge_date"/></p><br/>
+                            </div>
+                        </div>
+
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Datetime</th>  
+                                    <th>Temparature</th>
+                                    <th>Pulse</th>
+                                    <th>BP</th>
+                                    <th>Spo2</th>
+                                    <!-- <th>notes</th> -->
+                                </tr>   
+                            </thead>
+
+                            <tbody>
+                                <tr t-foreach="patient.vital_signlines_ids" t-as="admission">
+
+                                    <td>
+                                        <span t-field="admission.date_time"/>
+                                    </td>  
+
+                                    <td>
+                                        <span t-field="admission.temperature"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="admission.pulse"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="admission.bp"/>
+                                    </td>
+
+                                    <td>
+                                        <span t-field="admission.spo2"/>
+                                    </td>
+
+                                    <!-- <td>
+                                        <span t-field="admission.notes"/>
+                                    </td> -->
+
+
+                                </tr>  
+
+                            </tbody>
+                        </table>
+                    </div>
+                </t>   
+            </t>
+        </t>       
+
+    </template>
+
+</odoo>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_appointment_view_form" model="ir.ui.view">
+        <field name="name">appointment.wizard.form</field>
+        <field name="model">appointment.wizard</field>
+            <field name="arch" type="xml">
+        
+                <form string="Appointment Report">
+                    
+                        <group>
+                            <group>
+                                <field name="start_date" />
+                                <field name="end_date" />
+                            </group>
+
+                            <group>
+                                <field name="patient_id"/>
+                                <field name="doctor_id" domain="[('is_doctor','=','True')]"/>
+                            </group>
+                        </group>
+
+                        <footer>
+                            <button name="action_print_appointments" string="Print" type="object" class="btn-primary"/>
+                            <button name="action_print_xlsx" string="Print XLSX Report" type="object" class="btn-primary"/>
+                            <button string="Cancel" special="cancel"/>
+
+                        </footer> 
+                    
+                </form>
+
+            </field>
+    </record>
+
+     <!-- appointment report -->
+    <record id="action_appointment_report" model="ir.actions.act_window">
+        <field name="name">Appointments Report</field>
+        <field name="res_model">appointment.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_appointment_report"
+        name="Appointments Report"
+        parent="hospital_appointment"
+        action="action_appointment_report"/>
+
+</odoo>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+<!-- list view -->
+    <record id="view_hospital_room_list" model="ir.ui.view">
+        <field name="name">hospital.room.list</field>
+        <field name="model">hospital.room</field>
+        <field name="arch" type="xml">
+            <list string="Room">
+                <field name="room_name"/>
+                <field name="room_type"/>
+                <field name="room_price_perday" />
+                <field name="room_status" widget="badge" decoration-success="room_status=='available'" decoration-warning="room_status=='occupied'"/>
+                <!-- <field name="notes" /> -->
+            </list>
+        </field>
+    </record>
+
+    <!--  -->
+
+    <!-- formview -->
+
+    <record id="view_room_form" model="ir.ui.view">
+        <field name="name">hospital.room.form</field>
+        <field name="model">hospital.room</field>
+        <field name="arch" type="xml">
+            <form string="Rooms">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="room_name" />
+                        </group>
+                        <group>
+                            <field name="room_type"/>
+                            <field name="room_status" />
+                            <field name="room_price_perday" />
+                        </group>
+
+                        <notebook>
+                            <page string="Note">
+                                <group>
+                                    <field name="notes" nolabel="1">
+
+                                    </field>
+                                    
+                                </group>
+                                
+                            </page>
+                        </notebook>
+                        
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <!--  -->
+
+    
+        <!--  -->
+
+
+</odoo>

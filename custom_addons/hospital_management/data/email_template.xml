@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hospital_discharge_reminder" model="mail.template">
+        <field name="name">Discharge Reminder</field>
+        <field name="model_id" ref="hospital_management.model_hospital_admission"/>
+        <field name="subject">Discharge Reminder</field>
+        <field name="email_from">noreply@example.com</field>
+        <field name="email_to">{{object.patient.email}}</field>
+        <field name="body_html" type="html">
+            
+            <p>Hi <t t-out="object.patient.name"/>,</p>
+            <p>This is a reminder that your discharge date is <t t-out="object.expetcted_discharge_date"/></p>
+            <p>please complete your discharge formalities at the billing counter,your total amount is</p>
+            <p>Thank you</p>
+            
+        </field>
+    </record>
+</odoo>

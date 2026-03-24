@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="custom_record_rule" model="ir.rule">
+        <field name="name">Doctor own appointments</field>
+        <field name="model_id" ref="model_hospital_appointments"></field>
+        <field name="domain_force">['|',('doctor_id','=',user.id),('create_uid','=',user.id)]</field>
+        <field name="groups" eval="[(4,ref('group_doctor'))]"></field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

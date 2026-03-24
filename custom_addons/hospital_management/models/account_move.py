@@ -1,0 +1,6 @@
+from odoo import fields,models,api
+
+class AccountMove(models.Model):
+    _inherit="account.move"
+    
+    invoice_id=fields.Char(string="Invoice id")

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_wizard_template">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2 class="text-center">Appointment Report</h2>
+                    
+                    <p><strong>Start date:</strong>action_print_xlsx
+                        <t t-if="form.get('start_date')">
+                            <t t-esc="form['start_date']"/>
+                        </t>
+                    </p>
+
+                    <p><strong>End date:</strong>
+                        <t t-if="form.get('end_date')">
+                            <t t-esc="form['end_date']"/>
+                        </t>
+                    </p>
+                       
+
+                    
+                        <table class="table">
+                            <t t-if="appointments">
+                                <thead>
+                                    <tr>
+                                        <th>Patient</th>
+                                        <th>Doctor</th>
+                                        <th>Appointment Datetime</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+                                
+                                    
+                                
+                                        <t t-foreach="appointments" t-as="a">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="a['patient']"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="a['doctor']"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="a['date']"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                   
+
+                                </tbody>
+                            </t>
+
+                            <t t-else="">
+                                <h3>No records found</h3>
+                        
+                            </t>
+                        </table>  
+
+
+                             
+                      
+
+                                    
+                    <!-- </t> -->
+                </div>
+            </t>
+
+
+        </t>                                     
+    
+    </template>
+
+</odoo>

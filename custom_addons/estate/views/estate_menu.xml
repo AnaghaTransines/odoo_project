@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_estate_root" name="Estate"/>
+    <menuitem id="menu_estate_property"
+            name="properties"
+            parent="menu_estate_root"
+            action="action_estate_property"/>
+
+            <!-- property type -->
+        
+    <menuitem id="menu_estate_propertytype"
+            name="property type"
+            parent="menu_estate_property"
+            action="action_estate_propertytype"/>
+
+<!-- property tag -->
+
+    <menuitem id="menu_estate_propertytag"
+             name="Property Tag"
+             parent="menu_estate_root"
+             action="action_estate_propertytag"/>
+
+    
+</odoo>

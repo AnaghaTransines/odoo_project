@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_hospital_admission_list" model="ir.ui.view">
+        <field name="name">hospital.admission.list</field>
+        <field name="model">hospital.admission</field>
+        <field name="arch" type="xml">
+            <list string="Admission">
+                <field name="admission_number"/>
+                <field name="patient"/>
+                <field name="doctor" />
+                <field name="admission_datetime" />
+                <field name="expetcted_discharge_date" />
+                <field name="room" />
+                <field name="primary_diagnosis" />
+                <field name="state" widget="badge" decoration-info="state=='draft'" decoration-danger="state=='admittted'" decoration-warning="state=='transferred'" decoration-success="state=='discharged'"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_admission" model="ir.ui.view">
+        <field name="name">hospital.admission.form</field>
+        <field name="model">hospital.admission</field>
+        <field name="arch" type="xml">
+            <form string="Admissions">
+                <header>
+
+                    <button name="action_admit" string="Admit" type="object" class="oe-highlight" invisible="state!='draft'"/>
+                    <button name="action_transfer" string="Transfer" type="object" class="oe-highlight" invisible="state!='admittted'"/>
+                    <button name="action_discharge" string="Discharge" type="object" class="oe-highlight" invisible="state!='admittted'" groups="hospital_management.group_doctor,hospital_management.hospital_administrator"/>
+                    <button name="create_admission_invoice" string="Create Invoice" type="object" class="btn-primary" invisible="state!='discharged'" groups="hospital_management.group_doctor,hospital_management.hospital_administrator"/>
+
+                    <field name="state" widget="statusbar" options="{'clickable':1}" />
+
+                </header>
+                    
+                    <sheet>
+
+                        <h1><field name="admission_number" readonly="1"/></h1>
+
+
+                        <!-- smartbutton -->
+                        <div name="button_box" position="inside">
+                            <button class="oe_stat_button" type="object" name="action_view_invoice"  string="Invoice" icon="fa-pencil-square-o" invisible="state not in ('discharged','invoiced')"> 
+                            </button>
+                        </div>
+ 
+                        
+
+                         
+                        <group>
+
+                            <group>
+                                <field name="patient" readonly="state in ('admittted','transferred','discharged','cancelled')"/>
+                                <field name="doctor" readonly="1" force_save="1"/>
+                                <field name="admission_datetime"/>
+                                <field name="expetcted_discharge_date"/>
+                                
+                            </group>
+
+                            <group>
+                                <field name="room" domain="[('room_status','=','available')]" readonly="state in ('admittted','discharged','transferred','cancelled')"/>
+                                <field name="primary_diagnosis"/>
+                                <field name="discharge_datetime" invisible="state not in ('discharged','cancelled')"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page  string="Clinical Information">
+                                <group>
+                                    <field name="vital_signlines_ids" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="date_time"/>
+                                            <field name="temperature"/>
+                                            <field name="pulse"/>
+                                            <field name="bp"/>
+                                            <field name="spo2"/>
+                                            <field name="notes"/>
+                                        </list>
+                                    </field>
+                                </group>
+                            </page>
+                        </notebook>
+
+    
+
+
+
+                    </sheet>
+                    <chatter/>
+                
+            </form>
+        
+        </field>
+    </record>
+
+
+
+    
+</odoo>
